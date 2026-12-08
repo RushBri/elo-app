@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pending matches</h2>
+{% for match in matches %}
+<div>
+    <p>
+        <strong>{{ match.created_by.username }}</strong> says they played
+        <strong>{{ match.game.name }}</strong> against you.
+        Winner: <strong>{{ match.winner.username }}</strong>
+    </p>
+    <form method="POST" action="{% url 'confirm-match' match.pk %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Confirm</button>
+    </form>
+    <form method="POST" action="{% url 'reject-match' match.pk %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Reject</button>
+    </form>
+</div>
+{% empty %}
+<p>No pending matches.</p>
+{% endfor %}
+{% endblock %}

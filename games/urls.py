@@ -4,4 +4,7 @@ from . import views
 urlpatterns = [
     path("", views.home, name="games-home"),
     path("match/new/", views.create_match, name="create-match"),
+    path("matches/pending/", views.pending_matches, name="pending-matches"),
+    path("matches/<int:pk>/confirm/", views.confirm_match, name="confirm-match"),
+    path("matches/<int:pk>/reject/", views.reject_match, name="reject-match"),
 ]

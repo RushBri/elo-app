@@ -1,8 +1,9 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect,get_object_or_404
 from .forms import MatchForm
-from .models import Category
+from .models import Category,Match
+from django.views.decorators.http import require_POST
 
 def home(request):
     categories = Category.objects.prefetch_related("games")
@@ -25,3 +26,30 @@ def create_match(request):
     else:
         form = MatchForm(user=request.user)
     return render(request, "games/create_match.html", {"form": form})
+
+
+
+
+@login_required
+def pending_matches(request):
+    matches = Match.objects.filter(opponent=request.user, status=Match.PENDING)
+    return render(request, "games/pending_matches.html", {"matches": matches})
+
+@login_required
+@require_POST
+def confirm_match(request, pk):
+    match = get_object_or_404(Match, pk=pk, opponent=request.user)
+    if match.confirm():
+        messages.success(request, "Match confirmed. Ratings updated!")
+    else:
+        messages.info(request, "That match was already handled.")
+    return redirect("pending-matches")
+
+@login_required
+@require_POST
+def reject_match(request, pk):
+    match = get_object_or_404(Match, pk=pk, opponent=request.user, status=Match.PENDING)
+    match.status = Match.REJECTED
+    match.save()
+    messages.info(request, "Match rejected.")
+    return redirect("pending-matches")
