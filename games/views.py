@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect,get_object_or_404
 from .forms import MatchForm
-from .models import Category,Match,Game,GameRating
+from .models import Category,Match,Game,GameRating, CategoryRating
 from django.views.decorators.http import require_POST
 
 def home(request):
@@ -65,3 +65,15 @@ def game_leaderboard(request, pk):
         .order_by("-rating")
     )
     return render(request, "games/game_leaderboard.html", {"game": game, "ratings": ratings})
+
+
+
+def category_leaderboard(request, pk):
+    category = get_object_or_404(Category, pk=pk)
+    ratings = (
+        CategoryRating.objects.filter(category=category)
+        .select_related("user")
+        .order_by("-rating")
+    )
+    return render(request, "games/category_leaderboard.html",
+                  {"category": category, "ratings": ratings})

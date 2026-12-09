@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ category.name }} - Overall</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Rating</th>
+            <th>W</th>
+            <th>L</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in ratings %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ r.user.username }}</td>
+            <td>{{ r.rating }}</td>
+            <td>{{ r.wins }}</td>
+            <td>{{ r.losses }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No matches played yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Individual games</h3>
+<ul>
+    {% for game in category.games.all %}
+    <li>
+        <a href="{% url 'game-leaderboard' game.pk %}">{{ game.name }}</a>
+    </li>
+    {% empty %}
+    <li>No games in this category yet.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'games-home' %}">&larr; Back to home</a></p>
+{% endblock %}
