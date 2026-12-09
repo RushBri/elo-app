@@ -8,7 +8,8 @@ urlpatterns = [
     path("matches/<int:pk>/confirm/", views.confirm_match, name="confirm-match"),
     path("matches/<int:pk>/reject/", views.reject_match, name="reject-match"),
     path("games/<int:pk>/leaderboard/", views.game_leaderboard, name="game-leaderboard"),
-    path("categories/<int:pk>/leaderboard/", views.category_leaderboard, name="category-leaderboard")
+    path("categories/<int:pk>/leaderboard/", views.category_leaderboard, name="category-leaderboard"),
+    path("players/<str:username>/", views.profile, name="profile"),
    
 
 

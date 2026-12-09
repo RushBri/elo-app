@@ -12,6 +12,7 @@
         <a href="{% url 'games-home' %}">Home</a>
         {% if user.is_authenticated %}
         <a href="{% url 'create-match' %}">Report a match</a>
+        <a href="{% url 'profile' user.username %}">My profile</a>
         <a href="{% url 'pending-matches' %}">Pending</a>
         <span>Hi, {{ user.username }}</span>
         {% endif %}

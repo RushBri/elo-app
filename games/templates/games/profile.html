@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ player.username }}</h2>
+
+<h3>Category ratings</h3>
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Rating</th>
+        <th>W</th>
+        <th>L</th>
+    </tr>
+    {% for r in category_ratings %}
+    <tr>
+        <td><a href="{% url 'category-leaderboard' r.category.pk %}">{{ r.category.name }}</a></td>
+        <td>{{ r.rating }}</td>
+        <td>{{ r.wins }}</td>
+        <td>{{ r.losses }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No matches yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Game ratings</h3>
+<table>
+    <tr>
+        <th>Game</th>
+        <th>Rating</th>
+        <th>W</th>
+        <th>L</th>
+    </tr>
+    {% for r in game_ratings %}
+    <tr>
+        <td><a href="{% url 'game-leaderboard' r.game.pk %}">{{ r.game.name }}</a></td>
+        <td>{{ r.rating }}</td>
+        <td>{{ r.wins }}</td>
+        <td>{{ r.losses }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No matches yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Recent matches</h3>
+<ul>
+    {% for m in matches %}
+    <li>
+        {{ m.game.name }}: {{ m.created_by.username }} vs {{ m.opponent.username }}
+        (winner: <strong>{{ m.winner.username }}</strong>)
+        <small>{{ m.confirmed_at|date:"M j, Y" }}</small>
+    </li>
+    {% empty %}
+    <li>No confirmed matches yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

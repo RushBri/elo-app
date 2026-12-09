@@ -15,7 +15,7 @@
         {% for r in ratings %}
         <tr>
             <td>{{ forloop.counter }}</td>
-            <td>{{ r.user.username }}</td>
+            <td><a href="{% url 'profile' r.user.username %}">{{ r.user.username }}</a></td>
             <td>{{ r.rating }}</td>
             <td>{{ r.wins }}</td>
             <td>{{ r.losses }}</td>
