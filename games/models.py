@@ -85,4 +85,4 @@ class GameRating(models.Model):
         unique_together = ("user", "game")
 
     def __str__(self):
-        return f"{self.user} - {self.game}: {self.rating}"
+        return f"{self.user} - {self.game}: {self.rating}|W: {self.wins} L: {self.losses}"

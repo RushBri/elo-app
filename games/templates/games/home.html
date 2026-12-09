@@ -15,7 +15,7 @@
 <h3>{{ category.name }}</h3>
 <ul>
     {% for game in category.games.all %}
-    <li>{{ game.name }}</li>
+    <li><a href="{% url 'game-leaderboard' game.pk %}">{{ game.name }}</a></li>
     {% endfor %}
 </ul>
 {% endfor %}

@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect,get_object_or_404
 from .forms import MatchForm
-from .models import Category,Match
+from .models import Category,Match,Game,GameRating
 from django.views.decorators.http import require_POST
 
 def home(request):
@@ -53,3 +53,15 @@ def reject_match(request, pk):
     match.save()
     messages.info(request, "Match rejected.")
     return redirect("pending-matches")
+
+
+
+
+def game_leaderboard(request, pk):
+    game = get_object_or_404(Game, pk=pk)
+    ratings = (
+        GameRating.objects.filter(game=game)
+        .select_related("user") # avoid N+1
+        .order_by("-rating")
+    )
+    return render(request, "games/game_leaderboard.html", {"game": game, "ratings": ratings})

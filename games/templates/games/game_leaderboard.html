@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ game.name }} Leaderboard</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Rating</th>
+            <th>W</th>
+            <th>L</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in ratings %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ r.user.username }}</td>
+            <td>{{ r.rating }}</td>
+            <td>{{ r.wins }}</td>
+            <td>{{ r.losses }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No matches played yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
