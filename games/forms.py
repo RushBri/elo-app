@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 from .models import Match
+from .utils import get_friends
 
 class MatchForm(forms.ModelForm):
     result = forms.ChoiceField(
@@ -13,6 +14,5 @@ class MatchForm(forms.ModelForm):
         fields = ["game", "opponent"]
 
     def __init__(self, *args, user=None, **kwargs):
-        super().__init__(*args, **kwargs)  
-        # for now, any user except yourself. Later: filter to friends.
-        self.fields["opponent"].queryset = User.objects.exclude(pk=user.pk)
+        super().__init__(*args, **kwargs)
+        self.fields["opponent"].queryset = get_friends(user)

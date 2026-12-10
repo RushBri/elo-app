@@ -101,3 +101,19 @@ class CategoryRating(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.category}: {self.rating}|W: {self.wins} L: {self.losses}"
+
+
+class Friendship(models.Model):
+    from_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friend_requests_sent")
+    to_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friend_requests_received")
+    accepted = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["from_user", "to_user"], name="unique_friend_request"),
+        ]
+
+    def __str__(self):
+        status = "friends" if self.accepted else "pending"
+        return f"{self.from_user} -> {self.to_user} ({status})"

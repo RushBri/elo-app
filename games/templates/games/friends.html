@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Friends</h2>
+
+<h3>Add a friend</h3>
+<form method="POST" action="{% url 'send-friend-request' %}">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username" required>
+    <button type="submit">Send request</button>
+</form>
+
+<h3>Requests for you</h3>
+{% for f in incoming %}
+<div>
+    {{ f.from_user.username }}
+    <form method="POST" action="{% url 'accept-friend-request' f.pk %}" style="display:inline">
+        {% csrf_token %}<button type="submit">Accept</button>
+    </form>
+    <form method="POST" action="{% url 'remove-friendship' f.pk %}" style="display:inline">
+        {% csrf_token %}<button type="submit">Decline</button>
+    </form>
+</div>
+{% empty %}
+<p>No incoming requests.</p>
+{% endfor %}
+
+<h3>Sent requests</h3>
+{% for f in outgoing %}
+<div>
+    {{ f.to_user.username }} (waiting)
+    <form method="POST" action="{% url 'remove-friendship' f.pk %}" style="display:inline">
+        {% csrf_token %}<button type="submit">Cancel</button>
+    </form>
+</div>
+{% empty %}
+<p>No sent requests.</p>
+{% endfor %}
+
+<h3>Your friends</h3>
+<ul>
+    {% for friend in friends %}
+    <li><a href="{% url 'profile' friend.username %}">{{ friend.username }}</a></li>
+    {% empty %}
+    <li>No friends yet. Add someone above!</li>
+    {% endfor %}
+</ul>
+{% endblock %}

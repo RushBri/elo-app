@@ -2,10 +2,11 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect,get_object_or_404
 from .forms import MatchForm
-from .models import Category,Match,Game,GameRating, CategoryRating
+from .models import Category,Match,Game,GameRating, CategoryRating,Friendship
 from django.views.decorators.http import require_POST
 from django.contrib.auth.models import User
 from django.db.models import Q
+from .utils import get_friends
 
 def home(request):
     categories = Category.objects.prefetch_related("games")
@@ -112,3 +113,75 @@ def profile(request, username):
         "category_ratings": category_ratings,
         "matches": matches,
     })
+
+
+##############
+
+
+@login_required
+def friends(request):
+    incoming = Friendship.objects.filter(
+        to_user=request.user, accepted=False
+    ).select_related("from_user")
+    outgoing = Friendship.objects.filter(
+        from_user=request.user, accepted=False
+    ).select_related("to_user")
+    return render(request, "games/friends.html", {
+        "friends": get_friends(request.user),
+        "incoming": incoming,
+        "outgoing": outgoing,
+    })
+
+@login_required
+@require_POST
+def send_friend_request(request):
+    username = request.POST.get("username", "").strip()
+    try:
+        target = User.objects.get(username=username)
+    except User.DoesNotExist:
+        messages.error(request, "No user with that username.")
+        return redirect("friends")
+
+    if target == request.user:
+        messages.error(request, "You can't add yourself.")
+        return redirect("friends")
+
+    existing = Friendship.objects.filter(
+        Q(from_user=request.user, to_user=target) |
+        Q(from_user=target, to_user=request.user)
+    ).first()
+
+    if existing is None:
+        Friendship.objects.create(from_user=request.user, to_user=target)
+        messages.success(request, f"Friend request sent to {target.username}.")
+    elif existing.accepted:
+        messages.info(request, f"You're already friends with {target.username}.")
+    elif existing.to_user == request.user:
+        # they already asked you, so just accept
+        existing.accepted = True
+        existing.save()
+        messages.success(request, f"You and {target.username} are now friends!")
+    else:
+        messages.info(request, "You already sent them a request.")
+    return redirect("friends")
+
+@login_required
+@require_POST
+def accept_friend_request(request, pk):
+    friendship = get_object_or_404(Friendship, pk=pk, to_user=request.user, accepted=False)
+    friendship.accepted = True
+    friendship.save()
+    messages.success(request, f"You and {friendship.from_user.username} are now friends!")
+    return redirect("friends")
+
+@login_required
+@require_POST
+def remove_friendship(request, pk):
+    """Decline a request, cancel one you sent, or unfriend."""
+    friendship = get_object_or_404(
+        Friendship.objects.filter(Q(from_user=request.user) | Q(to_user=request.user)),
+        pk=pk,
+    )
+    friendship.delete()
+    messages.info(request, "Removed.")
+    return redirect("friends")

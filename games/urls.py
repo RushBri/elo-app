@@ -10,6 +10,10 @@ urlpatterns = [
     path("games/<int:pk>/leaderboard/", views.game_leaderboard, name="game-leaderboard"),
     path("categories/<int:pk>/leaderboard/", views.category_leaderboard, name="category-leaderboard"),
     path("players/<str:username>/", views.profile, name="profile"),
+    path("friends/", views.friends, name="friends"),
+    path("friends/add/", views.send_friend_request, name="send-friend-request"),
+    path("friends/<int:pk>/accept/", views.accept_friend_request, name="accept-friend-request"),
+    path("friends/<int:pk>/remove/", views.remove_friendship, name="remove-friendship")
    
 
 
