@@ -29,6 +29,10 @@
                 <a href="{% url 'friends' %}">Friends</a>
                 <a href="{% url 'profile' user.username %}">My profile</a>
                 <span>Hi, {{ user.username }}</span>
+                <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">Log out</button>
+                </form>
                 {% endif %}
             </div>
         </nav>

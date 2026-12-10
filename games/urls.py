@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from django.contrib.auth import views as auth_views
+
 
 urlpatterns = [
     path("", views.home, name="games-home"),
@@ -13,7 +15,9 @@ urlpatterns = [
     path("friends/", views.friends, name="friends"),
     path("friends/add/", views.send_friend_request, name="send-friend-request"),
     path("friends/<int:pk>/accept/", views.accept_friend_request, name="accept-friend-request"),
-    path("friends/<int:pk>/remove/", views.remove_friendship, name="remove-friendship")
+    path("friends/<int:pk>/remove/", views.remove_friendship, name="remove-friendship"),
+    path("register/", views.register, name="register"),
+    path("login/", auth_views.LoginView.as_view(template_name="games/login.html"), name="login"),
    
 
 

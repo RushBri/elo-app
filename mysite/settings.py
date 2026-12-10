@@ -126,3 +126,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+LOGOUT_REDIRECT_URL = "games-home"
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "games-home"

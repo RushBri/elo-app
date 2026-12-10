@@ -7,6 +7,20 @@ from django.views.decorators.http import require_POST
 from django.contrib.auth.models import User
 from django.db.models import Q
 from .utils import get_friends
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
+
+def register(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)  # log them in right away
+            messages.success(request, f"Welcome, {user.username}!")
+            return redirect("games-home")
+    else:
+        form = UserCreationForm()
+    return render(request, "games/register.html", {"form": form})
 
 def home(request):
     categories = Category.objects.prefetch_related("games")
