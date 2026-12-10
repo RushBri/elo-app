@@ -1,0 +1,441 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   Hearthside Ladder: a cozy fireside card-table theme
+   Change the colors here and the whole site follows.
+   ========================================================== */
+:root {
+  --walnut: #1b110b;        /* page background */
+  --mantle: #2a170d;        /* lower page background */
+  --ember: #e8803a;         /* buttons, fire glow */
+  --glow: #f6c971;          /* nav links, fairy light gold */
+  --parchment: #f3e6c8;     /* card surface */
+  --parchment-edge: #d9c294;
+  --ink: #3a2616;           /* text on cards */
+  --bark: #5a2d12;          /* headings on cards */
+  --heart: #b5352b;         /* red suits */
+  --moss: #4f6b3a;          /* success */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--walnut); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--parchment);
+  /* faint card suits scattered over a dark wood gradient */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23f6c971' fill-opacity='.06' font-size='30' font-family='serif'%3E%3Ctext x='18' y='44'%3E♠%3C/text%3E%3Ctext x='108' y='94'%3E♥%3C/text%3E%3Ctext x='28' y='144'%3E♣%3C/text%3E%3Ctext x='128' y='168'%3E♦%3C/text%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--walnut) 0%, var(--mantle) 100%);
+}
+
+::selection { background: var(--ember); color: #2a1306; }
+
+/* ---------- The fire: a warm glow that breathes at the bottom ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 60vh;
+  background: radial-gradient(
+    ellipse 65% 100% at 50% 100%,
+    rgba(255, 140, 50, .42) 0%,
+    rgba(232, 128, 58, .14) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: flicker 6s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: .9; }
+  18%      { opacity: 1; }
+  34%      { opacity: .78; }
+  52%      { opacity: .97; }
+  71%      { opacity: .84; }
+  88%      { opacity: 1; }
+}
+
+/* ---------- Fairy lights ---------- */
+.lights {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow: hidden;
+  list-style: none;
+  pointer-events: none;
+  z-index: 5;
+  /* the sagging wire, one scallop per bulb (60px wide) */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20'%3E%3Cpath d='M0 2 Q30 16 60 2' fill='none' stroke='%23120a05' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+}
+
+.lights li {
+  position: relative;
+  flex: 0 0 60px;
+  height: 100%;
+  --c: #ffb347;
+}
+.lights li:nth-child(4n+2) { --c: #ffd98a; }
+.lights li:nth-child(4n+3) { --c: #ff8c42; }
+.lights li:nth-child(4n)   { --c: #ffb3a0; }
+
+/* little socket cap */
+.lights li::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 7px;
+  width: 6px; height: 5px;
+  transform: translateX(-50%);
+  background: #120a05;
+  border-radius: 1px;
+}
+/* the bulb */
+.lights li::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 11px;
+  width: 12px; height: 18px;
+  transform: translateX(-50%);
+  background: var(--c);
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  box-shadow: 0 0 10px 3px var(--c), 0 0 26px 8px rgba(255, 170, 70, .25);
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+.lights li:nth-child(3n)::before { animation-delay: -1.1s; }
+.lights li:nth-child(3n+1)::before { animation-delay: -2.3s; animation-duration: 4.4s; }
+.lights li:nth-child(5n)::before { animation-delay: -.5s; animation-duration: 3s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .45; }
+}
+
+/* ---------- Header / nav ---------- */
+.site-header,
+main,
+.site-footer { position: relative; z-index: 1; }
+
+.site-header { padding-top: 58px; }
+
+.site-nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: .5rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+}
+
+.brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--glow);
+  text-decoration: none;
+  text-shadow: 0 0 18px rgba(246, 201, 113, .45);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.25rem;
+}
+
+.nav-links a,
+.link-button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--parchment);
+  background: none;
+  border: 0;
+  padding: .25rem 0;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover,
+.link-button:hover { color: var(--glow); border-bottom-color: var(--ember); }
+.logout-form { margin: 0; }
+
+/* ---------- Page body ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Django messages ---------- */
+.alert {
+  margin: 1rem 0 0;
+  padding: .75rem 1.1rem;
+  background: rgba(20, 10, 4, .72);
+  border-left: 5px solid var(--glow);
+  border-radius: 6px;
+  color: var(--parchment);
+}
+.alert-success { border-left-color: #8fb26a; }
+.alert-error, .alert-danger { border-left-color: #e0685c; }
+.alert-info { border-left-color: var(--glow); }
+
+/* ---------- The playing-card panel ---------- */
+.card-panel {
+  position: relative;
+  margin: 1.5rem 0 3rem;
+  padding: 2.75rem 3rem;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(120, 80, 30, .08)),
+    var(--parchment);
+  border-radius: 16px;
+  outline: 2px solid rgba(90, 45, 18, .25);
+  outline-offset: -12px;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, .55),
+    0 0 70px rgba(232, 128, 58, .18);
+}
+
+/* corner pips, like the corner of a real card */
+.card-panel::before,
+.card-panel::after {
+  content: "♥";
+  position: absolute;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--heart);
+}
+.card-panel::before { top: 1.35rem; left: 1.6rem; }
+.card-panel::after  { bottom: 1.35rem; right: 1.6rem; transform: rotate(180deg); }
+
+.card-panel h1,
+.card-panel h2,
+.card-panel h3 {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--bark);
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+}
+.card-panel h1 { font-size: 2.6rem; font-weight: 700; }
+.card-panel h2 { font-size: 2rem; font-weight: 700; }
+.card-panel h3 { font-size: 1.4rem; font-weight: 500; margin-top: 2rem; }
+
+.card-panel p { max-width: 62ch; margin: 0 0 1rem; }
+
+.card-panel a { color: #a4421b; text-underline-offset: 3px; }
+.card-panel a:hover { color: var(--bark); }
+
+.card-panel ul { padding-left: 1.25rem; }
+.card-panel li { margin-bottom: .25rem; }
+
+.red { color: var(--heart); }
+.suit-row {
+  font-size: 1.6rem;
+  letter-spacing: .5rem;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Tables (leaderboards, profile) ---------- */
+.card-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: .5rem 0 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.card-panel th {
+  text-align: left;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: var(--bark);
+  padding: .5rem .75rem;
+  border-bottom: 2px solid rgba(90, 45, 18, .45);
+}
+.card-panel td {
+  padding: .55rem .75rem;
+  border-bottom: 1px solid rgba(90, 45, 18, .18);
+}
+.card-panel tbody tr:nth-child(even) { background: rgba(90, 45, 18, .05); }
+
+/* first place on a leaderboard gets a gold row */
+.card-panel thead + tbody tr:first-child {
+  background: linear-gradient(90deg, rgba(246, 201, 113, .55), rgba(246, 201, 113, .15));
+  font-weight: 600;
+}
+
+/* ---------- Forms ---------- */
+.card-panel form p { margin: 0 0 1rem; }
+.card-panel label { display: block; font-weight: 600; margin-bottom: .25rem; }
+
+.card-panel input[type="text"],
+.card-panel input[type="password"],
+.card-panel input[type="email"],
+.card-panel select,
+.card-panel textarea {
+  width: 100%;
+  max-width: 28rem;
+  padding: .55rem .75rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fbf3de;
+  border: 2px solid var(--parchment-edge);
+  border-radius: 8px;
+}
+
+/* Django renders RadioSelect as a list; make it look like a plain row */
+.card-panel ul[id^="id_"] { list-style: none; padding: 0; margin: 0; }
+.card-panel ul[id^="id_"] label { display: inline-flex; gap: .5rem; font-weight: 400; }
+
+.card-panel .helptext,
+.card-panel small { color: rgba(58, 38, 22, .75); }
+.card-panel .errorlist { color: var(--heart); list-style: none; padding: 0; margin: 0 0 .5rem; }
+
+/* ---------- Buttons ---------- */
+.card-panel button,
+.btn {
+  font: inherit;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: #2a1306;
+  background: linear-gradient(180deg, #f3a35c, #d9672a);
+  border: 0;
+  border-radius: 8px;
+  padding: .55rem 1.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #8f3f12, 0 6px 14px rgba(120, 50, 10, .35);
+  transition: transform .12s ease, filter .12s ease;
+}
+.card-panel button:hover, .btn:hover { filter: brightness(1.08); }
+.card-panel button:active, .btn:active { transform: translateY(2px); box-shadow: 0 0 0 #8f3f12; }
+
+/* ---------- Keyboard focus ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 1rem 1.25rem 2.5rem;
+  text-align: center;
+  color: var(--glow);
+  letter-spacing: .6rem;
+  opacity: .75;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .card-panel { padding: 2.25rem 1.4rem 2.5rem; }
+  .card-panel h1 { font-size: 2rem; }
+  .card-panel h2 { font-size: 1.6rem; }
+  .card-panel th, .card-panel td { padding: .45rem .4rem; }
+  .brand { font-size: 1.35rem; }
+}
+
+/* ---------- Respect people who turn animation off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .lights li::before { animation: none; }
+}
+
+
+/* ---------- Home page: buttons-as-links and game cards ---------- */
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 .5rem; }
+
+.card-panel a.btn,
+.card-panel a.btn:hover { color: #2a1306; text-decoration: none; display: inline-block; }
+
+.section-title { margin-top: 2.5rem; }
+
+/* each category picks up a suit and its color */
+.suit-spade   { --suit: "♠"; --suit-color: var(--ink); }
+.suit-club    { --suit: "♣"; --suit-color: var(--ink); }
+.suit-heart   { --suit: "♥"; --suit-color: var(--heart); }
+.suit-diamond { --suit: "♦"; --suit-color: var(--heart); }
+
+.category { margin-top: 2rem; }
+
+.card-panel .category-title { margin-top: 0; font-size: 1.6rem; }
+.category-title::before {
+  content: var(--suit);
+  color: var(--suit-color);
+  margin-right: .5rem;
+}
+.card-panel .category-title a { color: var(--bark); text-decoration: none; }
+.card-panel .category-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* the row of playing cards */
+.card-panel .game-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+.card-panel .game-grid li { margin: 0; }
+
+.card-panel a.game-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 7;
+  padding: 1.25rem .6rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--bark);
+  background: #fbf3de;
+  border: 2px solid var(--parchment-edge);
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(60, 30, 10, .25);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card-panel a.game-tile:hover {
+  color: var(--bark);
+  transform: translateY(-5px) rotate(-1.5deg);
+  box-shadow: 0 10px 18px rgba(60, 30, 10, .35);
+}
+
+.game-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* corner pips on each little card */
+.game-tile::before,
+.game-tile::after {
+  content: var(--suit);
+  position: absolute;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--suit-color);
+}
+.game-tile::before { top: .45rem; left: .55rem; }
+.game-tile::after  { bottom: .45rem; right: .55rem; transform: rotate(180deg); }
+
+.card-panel .game-grid .no-games { grid-column: 1 / -1; font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-panel a.game-tile { transition: none; }
+  .card-panel a.game-tile:hover { transform: none; }
+}

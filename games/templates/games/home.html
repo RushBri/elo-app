@@ -1,38 +1,40 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Settle It. Rank It.</h1>
-<p>
-    Track real-life game results with your friends. Log a match, your opponent
-    confirms it, and Elo ratings update automatically.
-</p>
+<p class="suit-row">♠ <span class="red">♥</span> ♣ <span class="red">♦</span></p>
+<p>Track real-life game results with your friends. Log a match, your opponent
+    confirms it, and Elo ratings update automatically.</p>
 
-{% if user.is_authenticated %}
-<p>
-    <a href="{% url 'create-match' %}">Report a match</a> |
-    <a href="{% url 'pending-matches' %}">Pending matches</a>
-</p>
-{% else %}
-<p>
-    <a href="{% url 'register' %}">Sign up</a> or
-    <a href="{% url 'login' %}">Log in</a>
-</p>
-{% endif %}
+<div class="cta-row">
+    {% if user.is_authenticated %}
+    <a class="btn" href="{% url 'create-match' %}">Report a match</a>
+    {% else %}
+    <a class="btn" href="{% url 'register' %}">Sign up</a>
+    <a class="btn" href="{% url 'login' %}">Log in</a>
+    {% endif %}
+</div>
 
-<h2>Supported games</h2>
+<h2 class="section-title">Pick a game</h2>
+
 {% for category in categories %}
-<h3>
-    <a href="{% url 'category-leaderboard' category.pk %}">{{ category.name }}</a>
-</h3>
-<ul>
-    {% for game in category.games.all %}
-    <li>
-        <a href="{% url 'game-leaderboard' game.pk %}">{{ game.name }}</a>
-    </li>
-    {% empty %}
-    <li>No games yet.</li>
-    {% endfor %}
-</ul>
+{% cycle "spade" "heart" "club" "diamond" as suitname silent %}
+<section class="category suit-{{ suitname }}">
+    <h3 class="category-title">
+        <a href="{% url 'category-leaderboard' category.pk %}">{{ category.name }}</a>
+    </h3>
+    <ul class="game-grid">
+        {% for game in category.games.all %}
+        <li>
+            <a class="game-tile" href="{% url 'game-leaderboard' game.pk %}">
+                <span class="game-name">{{ game.name }}</span>
+            </a>
+        </li>
+        {% empty %}
+        <li class="no-games">No games in this category yet.</li>
+        {% endfor %}
+    </ul>
+</section>
 {% empty %}
-<p>No categories yet. Add some in the admin site.</p>
+<p>No games yet. Add some categories and games in the admin site.</p>
 {% endfor %}
 {% endblock %}
